@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>LG Pair</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --margin: 20px;
+      --gap: 16px;
+      --ink: #111;
+      --small: 10px;
+      --small-lh: 14px;
+      --body: 16px;
+      --body-lh: 20px;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      background: #fff;
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", Arial, sans-serif;
+      font-size: var(--body);
+      line-height: var(--body-lh);
+      letter-spacing: -0.04em;
+      -webkit-font-smoothing: antialiased;
+      /* iPhone 17: keep content clear of the Dynamic Island and home indicator */
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      padding-left: max(var(--margin), env(safe-area-inset-left));
+      padding-right: max(var(--margin), env(safe-area-inset-right));
+    }
+
+    /* Header: logo, then nav row */
+    .header { padding-top: 40px; }
+    .logo { display: block; height: 42px; width: auto; }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+    }
+    .nav ul { display: flex; gap: 12px; list-style: none; }
+
+    /* Meta grid: two equal columns */
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--gap);
+      margin-top: 102px;
+    }
+    .label {
+      display: block;
+      font-size: var(--small);
+      line-height: var(--small-lh);
+      letter-spacing: -0.04em;
+      margin-bottom: 1px;
+    }
+
+    /* Description: first line starts at the right column */
+    .desc {
+      margin-top: 50px;
+      text-indent: calc(50% + var(--gap) / 2);
+      word-break: keep-all;
+    }
+
+    /* Rule: videos run edge to edge (full screen width); images keep the 20px margins */
+    .hero {
+      margin-top: 60px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #eee;
+      overflow: hidden;
+    }
+    .hero video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Images below the video: inset 20px, stacked with even spacing */
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      margin-top: 60px;
+    }
+    .shot { margin: 0; }
+    .shot img,
+    .shot video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #eee;
+    }
+    .shot--full { width: 100%; }
+    /* Reference small size: 268px of 362px content width (≈74%) */
+    .shot--small { width: 74%; }
+    .shot--half { width: 50%; }
+    .shot--right { align-self: flex-end; }
+
+    /* Videos inside the gallery break out of the side margins to the screen edges */
+    .shot--video {
+      --edge-l: max(var(--margin), env(safe-area-inset-left));
+      --edge-r: max(var(--margin), env(safe-area-inset-right));
+      width: calc(100% + var(--edge-l) + var(--edge-r));
+      margin-left: calc(-1 * var(--edge-l));
+    }
+
+    /* Small image on the right, label in the empty left margin, bottoms aligned */
+    .shot--labeled {
+      display: grid;
+      grid-template-columns: 1fr 74%;
+      align-items: end;
+    }
+    .shot--labeled figcaption { padding-right: 8px; }
+
+    /* Two images on the page's two-column grid (same columns as Client / Project),
+       bottoms aligned so the smaller one sits low on the right */
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--gap);
+      align-items: end;
+    }
+
+    /* Large statement under an image group */
+    .caption {
+      margin-top: -24px; /* 60px gap - 24px = 36px below the images */
+      font-size: 26px;
+      line-height: 32px;
+      word-break: keep-all;
+    }
+    .shot img.is-flipped { transform: scaleX(-1); }
+    /* Very light gray behind white-background photos: multiply turns the photo's white into the gray */
+    .shot--tint { background: #f4f4f4; }
+    .shot--tint img,
+    .shot--tint video { background: none; mix-blend-mode: multiply; }
+
+    .nav-btn {
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* Contact popup */
+    .popup {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+      background: rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, visibility 0s linear .25s;
+    }
+    .popup.is-open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .25s ease;
+    }
+    .popup-box {
+      width: 100%;
+      background: #fff;
+      padding: 16px 0 20px;
+      transform: translateY(12px);
+      transition: transform .25s ease;
+    }
+    .popup.is-open .popup-box { transform: none; }
+
+    .popup-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 var(--margin);
+      margin-bottom: 16px;
+    }
+
+    /* Profiles 1 → 2 → 3, side by side */
+    .people {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 8px;
+      padding: 0 var(--margin);
+      list-style: none;
+    }
+    .people img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 332 / 432;
+      object-fit: cover;
+      background: #d6d6d6;
+    }
+    .people .name {
+      display: block;
+      margin-top: 8px;
+      font-size: var(--small);
+      line-height: var(--small-lh);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 60px;
+      padding-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header wrap">
+    <a href="./" aria-label="LG Pair 홈">
+      <img class="logo" src="assets/logo.png" alt="LG">
+    </a>
+    <nav class="nav">
+      <ul>
+        <li><a href="#">Index</a></li>
+        <li><a href="#">Studio</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+      <button class="nav-btn" type="button" id="contact-open" aria-haspopup="dialog" aria-controls="contact">Contact</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="meta wrap">
+      <div>
+        <span class="label">Client</span>
+        <span>LG</span>
+      </div>
+      <div>
+        <span class="label">Project</span>
+        <span>LG Pair</span>
+      </div>
+    </section>
+
+    <p class="desc wrap">식습관과 소량 취사에 유연하게 대응하는 새로운 밥솥</p>
+
+    <div class="hero">
+      <video src="assets/teaser1.mp4" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+
+    <!-- Image sequence below the main video -->
+    <section class="gallery wrap">
+      <figure class="shot shot--small">
+        <img src="assets/main.jpg" width="1086" height="1529" alt="LG Pair 밥솥" loading="lazy" decoding="async">
+      </figure>
+      <figure class="shot shot--labeled">
+        <figcaption>Foldable<br>Display</figcaption>
+        <img src="assets/ivory-display.jpg" width="1086" height="814" alt="11:50 시계가 표시된 아이보리 클램셸 밥솥" loading="lazy" decoding="async">
+      </figure>
+      <figure class="shot shot--video shot--tint">
+        <video src="assets/fold-open.mp4" width="1216" height="768" autoplay muted loop playsinline preload="metadata" aria-label="닫혀 있던 밥솥 뚜껑이 열리는 영상"></video>
+      </figure>
+      <figure class="shot shot--full shot--tint">
+        <img class="is-flipped" src="assets/rice-steam.jpg" width="1086" height="729" alt="뚜껑이 열린 밥솥 안의 밥과 김" loading="lazy" decoding="async">
+      </figure>
+      <figure class="shot shot--full">
+        <img src="assets/kitchen.jpg" width="844" height="715" alt="주방 조리대 위에 놓인 LG Pair 밥솥" loading="lazy" decoding="async">
+      </figure>
+      <div class="pair">
+        <figure class="shot">
+          <img src="assets/sin.jpg" width="524" height="664" alt="Newlyweds — 부엌에서 함께 요리하는 신혼부부" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot">
+          <img src="assets/household.jpg" width="544" height="299" alt="1.5-person household — 거실에서 책을 읽는 사람" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <p class="caption">신혼, 1.5인 가구에게 가장 적합한 용량과 방식!</p>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>LG Pair</span>
+    <span>2026</span>
+  </footer>
+
+  <div class="popup" id="contact" role="dialog" aria-modal="true" aria-labelledby="contact-title" aria-hidden="true">
+    <div class="popup-box">
+      <div class="popup-head">
+        <span id="contact-title">Contact</span>
+        <button class="nav-btn" type="button" id="contact-close">Close</button>
+      </div>
+      <ul class="people" id="people">
+        <li><img src="assets/p1.png" alt=""><span class="name">Minsu Kang<br>강민수</span></li>
+        <li><img src="assets/p2.png" alt=""><span class="name">Mingyu Seo<br>서민규</span></li>
+        <li><img src="assets/p3.png" alt=""><span class="name">Yejun Cho<br>조예준</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var popup = document.getElementById('contact');
+      var openBtn = document.getElementById('contact-open');
+      var closeBtn = document.getElementById('contact-close');
+
+      function open() {
+        popup.classList.add('is-open');
+        popup.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+      function close() {
+        popup.classList.remove('is-open');
+        popup.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener('click', open);
+      closeBtn.addEventListener('click', close);
+      popup.addEventListener('click', function (e) { if (e.target === popup) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && popup.classList.contains('is-open')) close();
+      });
+    })();
+  </script>
+</body>
+</html>
