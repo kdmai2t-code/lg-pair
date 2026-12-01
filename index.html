@@ -201,6 +201,75 @@
       .color-card img { filter: none; }
     }
 
+    /* Display UI prototype: screens stacked and cross-faded; tap areas sit on top */
+    .proto {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 413 / 259;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      overflow: hidden;
+    }
+    .proto-screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity .45s ease, transform .45s ease;
+      pointer-events: none;
+    }
+    .proto-screen.is-active { opacity: 1; transform: none; }
+
+    .hot {
+      position: absolute;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: none;
+      border-radius: 12px;
+      transition: background-color .18s ease, transform .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .proto[data-screen="a"] .hot[data-on="a"],
+    .proto[data-screen="b"] .hot[data-on="b"],
+    .proto[data-screen="c"] .hot[data-on="c"],
+    .proto[data-screen="d"] .hot[data-on="d"],
+    .proto[data-screen="e"] .hot[data-on="e"],
+    .proto[data-screen="f"] .hot[data-on="f"] { display: block; }
+    .hot--round { border-radius: 50%; }
+    .hot--pill { border-radius: 999px; }
+    /* press feedback on the touched control */
+    .hot.is-pressed { background: rgba(255, 255, 255, .28); transform: scale(.96); }
+    .hot[style*="width:100%"].is-pressed { background: transparent; transform: none; }
+    .hot:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+    /* touch ripple at the exact touch point */
+    .ripple {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .55);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .08);
+      pointer-events: none;
+      animation: ripple .55s ease-out forwards;
+    }
+    @keyframes ripple {
+      from { transform: scale(.2); opacity: .9; }
+      to   { transform: scale(2.2); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .proto-screen { transition: opacity .2s linear; transform: none; }
+      .ripple { animation-duration: .3s; }
+    }
+
     /* Right cell of the pair: a short note sitting right above the smaller image */
     .pair-note {
       margin-bottom: 8px;
@@ -334,6 +403,32 @@
         <figcaption>Foldable<br>Display</figcaption>
         <img src="assets/fold-display.jpg" width="1086" height="814" alt="11:50 시계가 표시된 아이보리 클램셸 밥솥" loading="lazy" decoding="async">
       </figure>
+
+      <!-- Tap-through display prototype: a → b → c → (d | e) → f, fading between screens -->
+      <div class="proto" id="proto" data-screen="a" role="group" aria-label="디스플레이 UI 체험, 화면을 눌러 보세요">
+        <img class="proto-screen is-active" data-screen="a" src="assets/ui-a.png" width="413" height="259" alt="대기 화면: 수요일 28일 11시 50분">
+        <img class="proto-screen" data-screen="b" src="assets/ui-b.png" width="413" height="259" alt="L, R 두 개의 버튼" loading="lazy">
+        <img class="proto-screen" data-screen="c" src="assets/ui-c.png" width="413" height="259" alt="즐겨찾기, 밥, 요리, 설정 메뉴" loading="lazy">
+        <img class="proto-screen" data-screen="d" src="assets/ui-d.png" width="413" height="259" alt="밥 메뉴: 백미, 잡곡, 현미, 죽" loading="lazy">
+        <img class="proto-screen" data-screen="e" src="assets/ui-e.png" width="413" height="259" alt="요리 메뉴: 수육, 갈비찜, 삼계탕, 커스텀" loading="lazy">
+        <img class="proto-screen" data-screen="f" src="assets/ui-f.png" width="413" height="259" alt="백미 취사중, 32분 남음" loading="lazy">
+
+        <!-- tap areas, positioned in % of the 413×259 screen images -->
+        <button class="hot" data-on="a" data-go="b" style="left:0;top:0;width:100%;height:100%" aria-label="화면 켜기"></button>
+        <button class="hot hot--round" data-on="b" data-go="c" style="left:17.7%;top:29%;width:26.9%;height:42.9%" aria-label="L 선택"></button>
+        <button class="hot hot--round" data-on="b" data-go="c" style="left:55.4%;top:29%;width:27.4%;height:42.9%" aria-label="R 선택"></button>
+        <button class="hot" data-on="c" data-go="d" style="left:32.9%;top:27.8%;width:16.2%;height:46.3%" aria-label="밥 메뉴"></button>
+        <button class="hot" data-on="c" data-go="e" style="left:50.8%;top:27.8%;width:15.9%;height:46.3%" aria-label="요리 메뉴"></button>
+        <button class="hot hot--pill" data-on="d" data-go="f" style="left:50%;top:34%;width:28.8%;height:7.4%" aria-label="백미"></button>
+        <button class="hot hot--pill" data-on="d" data-go="f" style="left:50%;top:42.6%;width:28.8%;height:7.4%" aria-label="잡곡"></button>
+        <button class="hot hot--pill" data-on="d" data-go="f" style="left:50%;top:51.4%;width:28.8%;height:7.4%" aria-label="현미"></button>
+        <button class="hot hot--pill" data-on="d" data-go="f" style="left:50%;top:60.2%;width:28.8%;height:7.4%" aria-label="죽"></button>
+        <button class="hot hot--pill" data-on="e" data-go="f" style="left:50.6%;top:34.4%;width:28.8%;height:7.4%" aria-label="수육"></button>
+        <button class="hot hot--pill" data-on="e" data-go="f" style="left:50.6%;top:43.2%;width:28.8%;height:7.4%" aria-label="갈비찜"></button>
+        <button class="hot hot--pill" data-on="e" data-go="f" style="left:50.6%;top:51.7%;width:28.8%;height:7.4%" aria-label="삼계탕"></button>
+        <button class="hot hot--pill" data-on="e" data-go="f" style="left:50.6%;top:60.6%;width:28.8%;height:7.4%" aria-label="커스텀"></button>
+        <button class="hot" data-on="f" data-go="a" style="left:0;top:0;width:100%;height:100%" aria-label="처음으로"></button>
+      </div>
       <figure class="shot shot--video shot--tint">
         <video src="assets/fold-open.mp4" width="1216" height="768" autoplay muted loop playsinline preload="metadata" aria-label="닫혀 있던 밥솥 뚜껑이 열리는 영상"></video>
       </figure>
@@ -396,6 +491,59 @@
   </div>
 
   <script>
+    // Display UI prototype: a → b → c → d/e → f (→ a). Every touch shows a ripple; tapping a
+    // control also presses it, then the screens cross-fade.
+    (function () {
+      var proto = document.getElementById('proto');
+      if (!proto) return;
+      var screens = {};
+      Array.prototype.forEach.call(proto.querySelectorAll('.proto-screen'), function (img) {
+        screens[img.getAttribute('data-screen')] = img;
+      });
+      var busy = false;
+
+      function ripple(x, y) {
+        var r = document.createElement('span');
+        r.className = 'ripple';
+        r.style.left = x + 'px';
+        r.style.top = y + 'px';
+        proto.appendChild(r);
+        r.addEventListener('animationend', function () { r.remove(); });
+      }
+
+      function go(next) {
+        var current = proto.getAttribute('data-screen');
+        if (!screens[next] || next === current) return;
+        screens[current].classList.remove('is-active');
+        screens[next].classList.add('is-active');
+        proto.setAttribute('data-screen', next);
+      }
+
+      proto.addEventListener('click', function (e) {
+        var box = proto.getBoundingClientRect();
+        // keyboard "clicks" have no pointer position: ripple from the control's center
+        var hot = e.target.closest('.hot');
+        var x = e.clientX, y = e.clientY;
+        if (!e.detail && hot) {
+          var hb = hot.getBoundingClientRect();
+          x = hb.left + hb.width / 2; y = hb.top + hb.height / 2;
+        }
+        ripple(x - box.left, y - box.top);
+
+        if (!hot || busy) return;
+        busy = true;
+        hot.classList.add('is-pressed');
+        setTimeout(function () {
+          hot.classList.remove('is-pressed');
+          go(hot.getAttribute('data-go'));
+          setTimeout(function () { busy = false; }, 300);
+        }, 160);
+      });
+
+      // warm the later screens so each fade is instant
+      ['b', 'c', 'd', 'e', 'f'].forEach(function (k) { screens[k].loading = 'eager'; });
+    })();
+
     // Color carousel: each card's --t is its distance from the center (0 = centered, 1 = one card away)
     (function () {
       var track = document.getElementById('colors');
