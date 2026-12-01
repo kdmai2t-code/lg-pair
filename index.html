@@ -279,6 +279,13 @@
       text-align: center;
     }
 
+    /* Target cards: proportions of the Group 57 artwork (two equal columns, 10/1130 gap, tops aligned) */
+    .pair--targets {
+      column-gap: calc(100% * 10 / 1130);
+      align-items: start;
+    }
+    .pair--targets .pair-note { margin: 10px 0 0; }
+
     /* Right cell of the pair: a short note sitting right above the smaller image */
     .pair-note {
       margin-bottom: 8px;
@@ -458,16 +465,17 @@
       <figure class="shot shot--full shot--break-after">
         <img src="assets/kitchen.jpg" width="844" height="715" alt="주방 조리대 위에 놓인 LG Pair 밥솥" loading="lazy" decoding="async">
       </figure>
-      <div class="pair">
-        <div class="pair-side">
-          <p class="pair-note">신혼, 1.5인 가구에게 가장 적합한 용량과 방식!</p>
-          <figure class="shot">
-            <img src="assets/target-sub.jpg" width="559" height="315" alt="Sub Target — 거실에서 책을 읽는 1.5인 가구" loading="lazy" decoding="async">
-          </figure>
-        </div>
+      <!-- Same arrangement as the Group 57 artwork: Main Target left, Sub Target top-right -->
+      <div class="pair pair--targets">
         <figure class="shot">
           <img src="assets/target-main.jpg" width="560" height="564" alt="Main Target — 부엌에서 함께 요리하는 신혼부부" loading="lazy" decoding="async">
         </figure>
+        <div class="pair-side">
+          <figure class="shot">
+            <img src="assets/target-sub.jpg" width="559" height="315" alt="Sub Target — 거실에서 책을 읽는 1.5인 가구" loading="lazy" decoding="async">
+          </figure>
+          <p class="pair-note">신혼, 1.5인 가구에게 가장 적합한 용량과 방식!</p>
+        </div>
       </div>
       <figure class="shot shot--full">
         <img src="assets/various-rice.jpg" width="1086" height="1047" alt="잡곡밥, 현미밥, 흰쌀밥, 영양밥과 김치찌개, 닭곰탕, 카레, 갈비찜이 담긴 2구 용기들" loading="lazy" decoding="async">
