@@ -156,6 +156,19 @@
       align-items: end;
     }
 
+    /* "4 Colors" title with a small "Scroll" hint, then the carousel */
+    .colors-head { margin-bottom: -2px; }
+    .colors-title {
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 400;
+    }
+    .colors-hint {
+      margin-top: 4px;
+      font-size: var(--small);
+      line-height: var(--small-lh);
+    }
+
     /* Color carousel: stays inside the side margins, cards snap to the center */
     .colors {
       display: flex;
@@ -182,7 +195,9 @@
       width: 100%;
       height: auto;
       aspect-ratio: 16 / 9;
-      object-fit: contain;
+      object-fit: cover;
+      /* corners were ~25px rounded in the source images; now squared and rounded here a bit less */
+      border-radius: 16px;
       /* --t: 0 when centered, 1 when a full card away (set by script) */
       transform: scale(calc(1.06 - 0.16 * var(--t, 1)));
       filter: blur(calc(3px * var(--t, 1)));
@@ -352,11 +367,17 @@
       <p class="caption">신혼, 1.5인 가구에게 가장 적합한 용량과 방식!</p>
 
       <!-- Color options: swipe sideways; the centered card is sharp and larger, the others fade and blur -->
+      <div class="colors-block">
+      <div class="colors-head">
+        <h2 class="colors-title">4 Colors</h2>
+        <p class="colors-hint">Scroll</p>
+      </div>
       <div class="colors" id="colors" role="region" aria-label="색상 옵션, 옆으로 넘겨 보기" tabindex="0">
-        <figure class="color-card"><img src="assets/color-oat-ivory.png" width="523" height="297" alt="Oat Ivory 오트 아이보리" loading="lazy" decoding="async"></figure>
-        <figure class="color-card"><img src="assets/color-porcelain-white.png" width="532" height="297" alt="Porcelain White 포슬린 화이트" loading="lazy" decoding="async"></figure>
-        <figure class="color-card"><img src="assets/color-smoked-charcoal.png" width="532" height="299" alt="Smoked Charcoal 스모크드 그레이" loading="lazy" decoding="async"></figure>
-        <figure class="color-card"><img src="assets/color-chestnut-brown.png" width="523" height="299" alt="Chestnut Brown 체스넛 브라운" loading="lazy" decoding="async"></figure>
+        <figure class="color-card"><img src="assets/color-oat-ivory.jpg" width="523" height="297" alt="Oat Ivory 오트 아이보리" loading="lazy" decoding="async"></figure>
+        <figure class="color-card"><img src="assets/color-porcelain-white.jpg" width="532" height="297" alt="Porcelain White 포슬린 화이트" loading="lazy" decoding="async"></figure>
+        <figure class="color-card"><img src="assets/color-smoked-charcoal.jpg" width="532" height="299" alt="Smoked Charcoal 스모크드 그레이" loading="lazy" decoding="async"></figure>
+        <figure class="color-card"><img src="assets/color-chestnut-brown.jpg" width="523" height="299" alt="Chestnut Brown 체스넛 브라운" loading="lazy" decoding="async"></figure>
+      </div>
       </div>
     </section>
   </main>
