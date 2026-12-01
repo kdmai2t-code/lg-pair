@@ -241,7 +241,8 @@
     .proto[data-screen="c"] .hot[data-on="c"],
     .proto[data-screen="d"] .hot[data-on="d"],
     .proto[data-screen="e"] .hot[data-on="e"],
-    .proto[data-screen="f"] .hot[data-on="f"] { display: block; }
+    .proto[data-screen="f"] .hot[data-on="f"],
+    .proto[data-screen="g"] .hot[data-on="g"] { display: block; }
     .hot--round { border-radius: 50%; }
     .hot--pill { border-radius: 999px; }
     /* press feedback on the touched control */
@@ -412,6 +413,7 @@
         <img class="proto-screen" data-screen="d" src="assets/ui-d.png" width="413" height="259" alt="밥 메뉴: 백미, 잡곡, 현미, 죽" loading="lazy">
         <img class="proto-screen" data-screen="e" src="assets/ui-e.png" width="413" height="259" alt="요리 메뉴: 수육, 갈비찜, 삼계탕, 커스텀" loading="lazy">
         <img class="proto-screen" data-screen="f" src="assets/ui-f.png" width="413" height="259" alt="백미 취사중, 32분 남음" loading="lazy">
+        <img class="proto-screen" data-screen="g" src="assets/ui-g.png" width="413" height="259" alt="수육 취사중, 32분 남음" loading="lazy">
 
         <!-- tap areas, positioned in % of the 413×259 screen images -->
         <button class="hot" data-on="a" data-go="b" style="left:0;top:0;width:100%;height:100%" aria-label="화면 켜기"></button>
@@ -423,11 +425,12 @@
         <button class="hot hot--pill" data-on="d" data-go="f" style="left:50%;top:42.6%;width:28.8%;height:7.4%" aria-label="잡곡"></button>
         <button class="hot hot--pill" data-on="d" data-go="f" style="left:50%;top:51.4%;width:28.8%;height:7.4%" aria-label="현미"></button>
         <button class="hot hot--pill" data-on="d" data-go="f" style="left:50%;top:60.2%;width:28.8%;height:7.4%" aria-label="죽"></button>
-        <button class="hot hot--pill" data-on="e" data-go="f" style="left:50.6%;top:34.4%;width:28.8%;height:7.4%" aria-label="수육"></button>
-        <button class="hot hot--pill" data-on="e" data-go="f" style="left:50.6%;top:43.2%;width:28.8%;height:7.4%" aria-label="갈비찜"></button>
-        <button class="hot hot--pill" data-on="e" data-go="f" style="left:50.6%;top:51.7%;width:28.8%;height:7.4%" aria-label="삼계탕"></button>
-        <button class="hot hot--pill" data-on="e" data-go="f" style="left:50.6%;top:60.6%;width:28.8%;height:7.4%" aria-label="커스텀"></button>
+        <button class="hot hot--pill" data-on="e" data-go="g" style="left:50.6%;top:34.4%;width:28.8%;height:7.4%" aria-label="수육"></button>
+        <button class="hot hot--pill" data-on="e" data-go="g" style="left:50.6%;top:43.2%;width:28.8%;height:7.4%" aria-label="갈비찜"></button>
+        <button class="hot hot--pill" data-on="e" data-go="g" style="left:50.6%;top:51.7%;width:28.8%;height:7.4%" aria-label="삼계탕"></button>
+        <button class="hot hot--pill" data-on="e" data-go="g" style="left:50.6%;top:60.6%;width:28.8%;height:7.4%" aria-label="커스텀"></button>
         <button class="hot" data-on="f" data-go="a" style="left:0;top:0;width:100%;height:100%" aria-label="처음으로"></button>
+        <button class="hot" data-on="g" data-go="a" style="left:0;top:0;width:100%;height:100%" aria-label="처음으로"></button>
       </div>
       <figure class="shot shot--video shot--tint">
         <video src="assets/fold-open.mp4" width="1216" height="768" autoplay muted loop playsinline preload="metadata" aria-label="닫혀 있던 밥솥 뚜껑이 열리는 영상"></video>
@@ -541,7 +544,7 @@
       });
 
       // warm the later screens so each fade is instant
-      ['b', 'c', 'd', 'e', 'f'].forEach(function (k) { screens[k].loading = 'eager'; });
+      ['b', 'c', 'd', 'e', 'f', 'g'].forEach(function (k) { screens[k].loading = 'eager'; });
     })();
 
     // Color carousel: each card's --t is its distance from the center (0 = centered, 1 = one card away)
