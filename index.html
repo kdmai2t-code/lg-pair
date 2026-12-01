@@ -282,8 +282,14 @@
     /* Target cards: proportions of the Group 57 artwork (two equal columns, 10/1130 gap, tops aligned) */
     .pair--targets {
       column-gap: calc(100% * 10 / 1130);
-      align-items: start;
+      align-items: stretch;
     }
+    /* right column: Sub Target at the top, the small text pushed down to end where Main Target ends */
+    .pair--targets .pair-side {
+      display: flex;
+      flex-direction: column;
+    }
+    .pair--targets .pair-side .pair-note { margin-top: auto; }
     /* Title + body under Sub Target, same type scale as the 터치 오픈 버튼 block */
     .pair--targets .pair-note {
       margin: 12px 0 0;
