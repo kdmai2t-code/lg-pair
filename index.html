@@ -305,6 +305,28 @@
       align-items: start;
     }
 
+    /* Right arrow centered under the color cards: tap to go to the next color */
+    .colors-next {
+      align-self: center;
+      margin-top: -46px; /* 60px gallery gap - 46px = 14px below the cards */
+      padding: 10px 14px;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .colors-next svg { display: block; animation: nudge 1.6s ease-in-out infinite; }
+    .colors-next:active svg { transform: translateX(4px); animation: none; }
+    .colors-next:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .colors-next svg { animation: none; }
+    }
+
     /* Large heading that opens a section; sits 24px above what it introduces */
     .section-title {
       margin-bottom: -36px; /* 60px gallery gap - 36px = 24px */
@@ -566,6 +588,9 @@
         <figure class="color-card"><img src="assets/color-smoked-charcoal.jpg" width="532" height="299" alt="Smoked Charcoal 스모크드 그레이" loading="lazy" decoding="async"></figure>
         <figure class="color-card"><img src="assets/color-chestnut-brown.jpg" width="523" height="299" alt="Chestnut Brown 체스넛 브라운" loading="lazy" decoding="async"></figure>
       </div>
+      <button type="button" class="colors-next" id="colors-next" aria-label="다음 색상 보기">
+        <svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
     </section>
   </main>
 
@@ -689,6 +714,17 @@
         track.scrollBy({ left: e.key === 'ArrowRight' ? step : -step, behavior: 'smooth' });
       });
       update();
+
+      // arrow under the cards: next color, and back to the first after the last one
+      var nextBtn = document.getElementById('colors-next');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          var atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+          var step = cards[0].getBoundingClientRect().width + 10;
+          if (atEnd) track.scrollTo({ left: 0, behavior: 'smooth' });
+          else track.scrollBy({ left: step, behavior: 'smooth' });
+        });
+      }
     })();
 
     (function () {
