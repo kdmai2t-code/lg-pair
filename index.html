@@ -297,6 +297,14 @@
       line-height: 17px;
       word-break: keep-all;
     }
+    /* Two photos in one straight row (tops and bottoms aligned) */
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: calc(100% * 10 / 1130);
+      align-items: start;
+    }
+
     /* Large heading that opens a section; sits 24px above what it introduces */
     .section-title {
       margin-bottom: -36px; /* 60px gallery gap - 36px = 24px */
@@ -500,9 +508,15 @@
           </div>
         </div>
       </div>
-      <figure class="shot shot--full">
-        <img src="assets/various-rice.jpg" width="1086" height="1047" alt="잡곡밥, 현미밥, 흰쌀밥, 영양밥과 김치찌개, 닭곰탕, 카레, 갈비찜이 담긴 2구 용기들" loading="lazy" decoding="async">
-      </figure>
+      <!-- Food photos in one straight row, same narrow gap as the target cards above -->
+      <div class="row2">
+        <figure class="shot">
+          <img src="assets/various-rice-1.jpg" width="600" height="874" alt="잡곡밥과 김치찌개, 현미밥과 닭곰탕이 담긴 2구 용기" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot">
+          <img src="assets/various-rice-2.jpg" width="600" height="874" alt="흰쌀밥과 카레, 영양밥과 갈비찜이 담긴 2구 용기" loading="lazy" decoding="async">
+        </figure>
+      </div>
 
       <!-- Color options: swipe sideways; the centered card is sharp and larger, the others fade and blur -->
       <div class="colors" id="colors" role="region" aria-label="색상 옵션, 옆으로 넘겨 보기" tabindex="0">
