@@ -284,7 +284,20 @@
       column-gap: calc(100% * 10 / 1130);
       align-items: start;
     }
-    .pair--targets .pair-note { margin: 10px 0 0; }
+    /* Title + body under Sub Target, same type scale as the 터치 오픈 버튼 block */
+    .pair--targets .pair-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      line-height: 17px;
+      word-break: keep-all;
+    }
+    .pair-note-title {
+      display: block;
+      margin-bottom: 8px;
+      font-size: var(--body);
+      line-height: var(--body-lh);
+      font-weight: 400;
+    }
 
     /* Right cell of the pair: a short note sitting right above the smaller image */
     .pair-note {
@@ -474,7 +487,10 @@
           <figure class="shot">
             <img src="assets/target-sub.jpg" width="559" height="315" alt="Sub Target — 거실에서 책을 읽는 1.5인 가구" loading="lazy" decoding="async">
           </figure>
-          <p class="pair-note">신혼, 1.5인 가구에게 가장 적합한 용량과 방식!</p>
+          <div class="pair-note">
+            <strong class="pair-note-title">신혼부부와 1.5인 가구를 위한<br>유연한 취사 환경</strong>
+            <p>신혼부부와 1.5인 가구의 다양한 식습관과 식사량을 고려해 공간 효율성과 개별 취사의 편의성을 갖춘 밥솥이 필요하다고 판단했습니다.</p>
+          </div>
         </div>
       </div>
       <figure class="shot shot--full">
