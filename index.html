@@ -156,6 +156,43 @@
       align-items: end;
     }
 
+    /* Color carousel: stays inside the side margins, cards snap to the center */
+    .colors {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      /* 14% side padding leaves a 72%-wide content box; each card fills it, so the first and
+         last cards can sit exactly in the center with the neighbors peeking in */
+      padding: 14px 14%;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .colors::-webkit-scrollbar { display: none; }
+    .colors:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+    .color-card {
+      flex: 0 0 100%;
+      margin: 0;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+    .color-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      /* --t: 0 when centered, 1 when a full card away (set by script) */
+      transform: scale(calc(1.06 - 0.16 * var(--t, 1)));
+      filter: blur(calc(3px * var(--t, 1)));
+      opacity: calc(1 - 0.45 * var(--t, 1));
+      will-change: transform, filter, opacity;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .color-card img { filter: none; }
+    }
+
     /* Large statement under an image group */
     .caption {
       margin-top: -24px; /* 60px gap - 24px = 36px below the images */
@@ -313,6 +350,14 @@
         </figure>
       </div>
       <p class="caption">신혼, 1.5인 가구에게 가장 적합한 용량과 방식!</p>
+
+      <!-- Color options: swipe sideways; the centered card is sharp and larger, the others fade and blur -->
+      <div class="colors" id="colors" role="region" aria-label="색상 옵션, 옆으로 넘겨 보기" tabindex="0">
+        <figure class="color-card"><img src="assets/color-oat-ivory.png" width="523" height="297" alt="Oat Ivory 오트 아이보리" loading="lazy" decoding="async"></figure>
+        <figure class="color-card"><img src="assets/color-porcelain-white.png" width="532" height="297" alt="Porcelain White 포슬린 화이트" loading="lazy" decoding="async"></figure>
+        <figure class="color-card"><img src="assets/color-smoked-charcoal.png" width="532" height="299" alt="Smoked Charcoal 스모크드 그레이" loading="lazy" decoding="async"></figure>
+        <figure class="color-card"><img src="assets/color-chestnut-brown.png" width="523" height="299" alt="Chestnut Brown 체스넛 브라운" loading="lazy" decoding="async"></figure>
+      </div>
     </section>
   </main>
 
@@ -336,6 +381,40 @@
   </div>
 
   <script>
+    // Color carousel: each card's --t is its distance from the center (0 = centered, 1 = one card away)
+    (function () {
+      var track = document.getElementById('colors');
+      if (!track) return;
+      var cards = Array.prototype.slice.call(track.children);
+      var queued = false;
+
+      function update() {
+        queued = false;
+        var box = track.getBoundingClientRect();
+        var center = box.left + box.width / 2;
+        cards.forEach(function (card) {
+          var r = card.getBoundingClientRect();
+          var step = r.width + 10;
+          var t = Math.min(1, Math.abs(r.left + r.width / 2 - center) / step);
+          card.firstElementChild.style.setProperty('--t', t.toFixed(3));
+          card.setAttribute('aria-current', t < 0.5 ? 'true' : 'false');
+        });
+      }
+      function request() {
+        if (!queued) { queued = true; requestAnimationFrame(update); }
+      }
+
+      track.addEventListener('scroll', request, { passive: true });
+      window.addEventListener('resize', request);
+      track.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var step = cards[0].getBoundingClientRect().width + 10;
+        track.scrollBy({ left: e.key === 'ArrowRight' ? step : -step, behavior: 'smooth' });
+      });
+      update();
+    })();
+
     (function () {
       var popup = document.getElementById('contact');
       var openBtn = document.getElementById('contact-open');
