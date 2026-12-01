@@ -112,6 +112,8 @@
     .shot--small { width: 74%; }
     .shot--half { width: 50%; }
     .shot--right { align-self: flex-end; }
+    /* Extra breathing room after a figure that closes a group (60px gap + 80px = 140px) */
+    .shot--break-after { margin-bottom: 80px; }
 
     /* Videos inside the gallery break out of the side margins to the screen edges */
     .shot--video {
@@ -346,7 +348,7 @@
           <p>취사 중에는 잠금 기능이 작동해 버튼을 터치해도 뚜껑이 바로 열리지 않습니다.</p>
         </figcaption>
       </figure>
-      <figure class="shot shot--full">
+      <figure class="shot shot--full shot--break-after">
         <img src="assets/kitchen.jpg" width="844" height="715" alt="주방 조리대 위에 놓인 LG Pair 밥솥" loading="lazy" decoding="async">
       </figure>
       <div class="pair">
